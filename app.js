@@ -3,24 +3,23 @@
  * Typewriter animation and subject filter logic.
  */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initPortfolio() {
   // 1. Typewriter Animation for "Ethan Dsouza"
   const typedEl = document.getElementById("typed-text");
   const fullName = "Ethan Dsouza";
   let charIndex = 0;
 
-  function typeLetter() {
-    if (!typedEl) return;
-    if (charIndex < fullName.length) {
-      typedEl.textContent += fullName.charAt(charIndex);
-      charIndex++;
-      const nextDelay = 80 + Math.random() * 40;
-      setTimeout(typeLetter, nextDelay);
+  if (typedEl && typedEl.textContent === "") {
+    function typeLetter() {
+      if (charIndex < fullName.length) {
+        typedEl.textContent += fullName.charAt(charIndex);
+        charIndex++;
+        const nextDelay = 75 + Math.random() * 35;
+        setTimeout(typeLetter, nextDelay);
+      }
     }
+    setTimeout(typeLetter, 150);
   }
-
-  // Start typing after brief initial render delay
-  setTimeout(typeLetter, 200);
 
   // 2. Subject Filtering (Dropdown and Tab Pills)
   const dropdown = document.getElementById("subject-dropdown");
@@ -28,7 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const cards = document.querySelectorAll(".subject-card");
 
   function filterSubject(targetSubject) {
-    // Update cards visibility
     cards.forEach((card) => {
       const category = card.getAttribute("data-category");
       if (targetSubject === "all" || category === targetSubject) {
@@ -38,12 +36,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Sync dropdown
     if (dropdown && dropdown.value !== targetSubject) {
       dropdown.value = targetSubject;
     }
 
-    // Sync pills
     pills.forEach((pill) => {
       const pillSubject = pill.getAttribute("data-subject");
       if (pillSubject === targetSubject) {
@@ -56,14 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Dropdown event
   if (dropdown) {
     dropdown.addEventListener("change", (e) => {
       filterSubject(e.target.value);
     });
   }
 
-  // Pill click events
   pills.forEach((pill) => {
     pill.addEventListener("click", () => {
       const subject = pill.getAttribute("data-subject");
@@ -98,4 +92,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPortfolio);
+} else {
+  initPortfolio();
+}
