@@ -1,10 +1,347 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My GitHub Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethan Dsouza | Systems & Software</title>
+  <meta name="description" content="Portfolio of Ethan Dsouza. Computer science student focusing on systems programming, compilers, and low-level software.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <p>Welcome to my brand new website hosted on GitHub Pages.</p>
+  <!-- Background subtle static grid -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Top System Bar -->
+  <header class="sys-bar">
+    <div class="sys-bar-inner">
+      <div class="sys-left">
+        <span class="status-dot"></span>
+        <span class="sys-id">SYSTEM // KRYZERN.NET</span>
+        <span class="sys-divider">/</span>
+        <span class="sys-status">STATUS: BUILDING & LEARNING</span>
+      </div>
+      <div class="sys-right">
+        <span id="utc-clock" class="mono-label">00:00:00 UTC</span>
+        <button id="cli-trigger" class="btn-ghost" title="Open terminal console (Key: T)">
+          <span class="cli-icon">>_</span> CLI
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Hero / Spec Header -->
+    <section class="hero-section">
+      <div class="telemetry-bar">
+        <span class="mono-tag">LOC: LONDON / REMOTE</span>
+        <span class="mono-tag">NODE: PORTFOLIO-V1</span>
+        <span class="mono-tag">AVAILABILITY: SUMMER INTERNSHIPS</span>
+      </div>
+
+      <div class="hero-identity">
+        <h1 class="hero-name">Ethan Dsouza</h1>
+        <p class="hero-tagline">Computer science student working on systems, software architecture, and practical engineering tools.</p>
+      </div>
+
+      <div class="hero-meta-grid">
+        <div class="meta-card">
+          <span class="meta-k">PRIMARY ENV</span>
+          <span class="meta-v">Linux / C++ / Go / TypeScript</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-k">INTERESTS</span>
+          <span class="meta-v">Compilers, Operating Systems, Networking</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-k">REPOSITORY</span>
+          <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="meta-v-link">github.com/Kryzern</a>
+        </div>
+        <div class="meta-card">
+          <span class="meta-k">CONTACT</span>
+          <button id="quick-copy-email" class="meta-v-copy" data-email="ethan@example.com">
+            <span>Copy Email</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation Ribbon -->
+    <nav class="section-nav" aria-label="Quick jump">
+      <a href="#projects" class="nav-item"><span class="nav-num">01</span> Projects</a>
+      <a href="#systems" class="nav-item"><span class="nav-num">02</span> Tooling & Stack</a>
+      <a href="#background" class="nav-item"><span class="nav-num">03</span> Education & Focus</a>
+      <a href="#transmissions" class="nav-item"><span class="nav-num">04</span> Transmission</a>
+    </nav>
+
+    <!-- Section 01: Projects -->
+    <section id="projects" class="content-block">
+      <div class="block-header">
+        <span class="block-index">01</span>
+        <h2 class="block-title">SELECTED WORK</h2>
+        <span class="block-rule"></span>
+      </div>
+
+      <div class="project-ledger">
+        <!-- Project 01 -->
+        <article class="project-entry">
+          <div class="project-sidebar">
+            <span class="project-code">PRJ-01</span>
+            <span class="project-status-tag tag-stable">STABLE</span>
+          </div>
+          <div class="project-main">
+            <div class="project-headline">
+              <h3 class="project-title">SysTrace CLI</h3>
+              <div class="project-links">
+                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Lightweight Linux process monitor and syscall inspection tool written in C. Reads from procfs to report RSS memory trends, active file descriptors, and CPU cycles with zero external dependencies.
+            </p>
+            <div class="tech-strip">
+              <span class="tech-pill">C</span>
+              <span class="tech-pill">Linux API</span>
+              <span class="tech-pill">POSIX</span>
+              <span class="tech-pill">Procfs</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-entry">
+          <div class="project-sidebar">
+            <span class="project-code">PRJ-02</span>
+            <span class="project-status-tag tag-active">IN DEV</span>
+          </div>
+          <div class="project-main">
+            <div class="project-headline">
+              <h3 class="project-title">KV-Engine</h3>
+              <div class="project-links">
+                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Append-only log structured key-value store with memory mapped index table. Implements crash recovery replay, CRC32 checksum verification for corrupt records, and periodic background compaction.
+            </p>
+            <div class="tech-strip">
+              <span class="tech-pill">Go</span>
+              <span class="tech-pill">Storage Engines</span>
+              <span class="tech-pill">File I/O</span>
+              <span class="tech-pill">Concurrency</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-entry">
+          <div class="project-sidebar">
+            <span class="project-code">PRJ-03</span>
+            <span class="project-status-tag tag-stable">STABLE</span>
+          </div>
+          <div class="project-main">
+            <div class="project-headline">
+              <h3 class="project-title">Micro-AST Parser</h3>
+              <div class="project-links">
+                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Recursive descent parser and bytecode compiler for a minimal arithmetic scripting dialect. Outputs human-readable instruction listings with register allocation notes.
+            </p>
+            <div class="tech-strip">
+              <span class="tech-pill">Rust</span>
+              <span class="tech-pill">Lexing & Parsing</span>
+              <span class="tech-pill">Bytecode</span>
+              <span class="tech-pill">Testing</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project-entry">
+          <div class="project-sidebar">
+            <span class="project-code">PRJ-04</span>
+            <span class="project-status-tag tag-stable">STABLE</span>
+          </div>
+          <div class="project-main">
+            <div class="project-headline">
+              <h3 class="project-title">EtherNet Packet Inspector</h3>
+              <div class="project-links">
+                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
+              </div>
+            </div>
+            <p class="project-desc">
+              Raw socket listener decoding Ethernet, IPv4, TCP, and UDP headers in real-time. Formats payload hex dumps and flags malformed packet structures.
+            </p>
+            <div class="tech-strip">
+              <span class="tech-pill">C++</span>
+              <span class="tech-pill">Raw Sockets</span>
+              <span class="tech-pill">Network Protocols</span>
+              <span class="tech-pill">CMake</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 02: Tooling & Systems -->
+    <section id="systems" class="content-block">
+      <div class="block-header">
+        <span class="block-index">02</span>
+        <h2 class="block-title">TOOLING & TECH STACK</h2>
+        <span class="block-rule"></span>
+      </div>
+
+      <div class="stack-matrix">
+        <div class="matrix-cell">
+          <div class="cell-head">LANGUAGES</div>
+          <ul class="clean-list">
+            <li><span class="list-key">C / C++</span> <span class="list-detail">Modern C++20, pointer semantics, manual memory</span></li>
+            <li><span class="list-key">Go</span> <span class="list-detail">Network services, concurrent pipelines, standard library</span></li>
+            <li><span class="list-key">Rust</span> <span class="list-detail">Systems exploration, memory safety, CLI tools</span></li>
+            <li><span class="list-key">Python</span> <span class="list-detail">Automation scripts, data verification, prototyping</span></li>
+            <li><span class="list-key">TypeScript</span> <span class="list-detail">Web frontends, node utilities, type systems</span></li>
+          </ul>
+        </div>
+
+        <div class="matrix-cell">
+          <div class="cell-head">PLATFORMS & SYSTEMS</div>
+          <ul class="clean-list">
+            <li><span class="list-key">Linux</span> <span class="list-detail">Arch / Debian, POSIX APIs, bash scripting, systemd</span></li>
+            <li><span class="list-key">Build Tools</span> <span class="list-detail">Make, CMake, Cargo, GCC / Clang toolchains</span></li>
+            <li><span class="list-key">Diagnostics</span> <span class="list-detail">GDB, Valgrind, perf, strace, Wireshark</span></li>
+            <li><span class="list-key">VCS</span> <span class="list-detail">Git, branch rebasing, hooks, GitHub actions</span></li>
+            <li><span class="list-key">Containers</span> <span class="list-detail">Docker, lightweight test environments, multi-stage builds</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Education & Focus -->
+    <section id="background" class="content-block">
+      <div class="block-header">
+        <span class="block-index">03</span>
+        <h2 class="block-title">EDUCATION & FOCUS</h2>
+        <span class="block-rule"></span>
+      </div>
+
+      <div class="academic-ledger">
+        <div class="academic-row">
+          <div class="academic-time">2023 - 2027 (EXPECTED)</div>
+          <div class="academic-info">
+            <h3 class="academic-degree">BSc in Computer Science</h3>
+            <p class="academic-sub">Undergraduate Student</p>
+            <div class="coursework-box">
+              <span class="box-title">RELEVANT MODULES & LABS:</span>
+              <p class="box-items">Data Structures & Algorithms, Computer Architecture, Systems Software, Operating Systems, Computer Networks, Database Foundations, Object-Oriented Design.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="academic-row">
+          <div class="academic-time">CONTINUOUS LABS</div>
+          <div class="academic-info">
+            <h3 class="academic-degree">Independent Technical Study</h3>
+            <p class="academic-sub">Reading papers and working through implementation projects.</p>
+            <ul class="bullet-list">
+              <li>Writing small kernels and toy OS components in x86-64 assembly and C.</li>
+              <li>Implementing distributed consensus primitives (Raft algorithm study).</li>
+              <li>Benchmarking cache-friendly data structures versus pointer-heavy trees.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Transmissions / Contact -->
+    <section id="transmissions" class="content-block">
+      <div class="block-header">
+        <span class="block-index">04</span>
+        <h2 class="block-title">TRANSMISSIONS</h2>
+        <span class="block-rule"></span>
+      </div>
+
+      <div class="contact-panel">
+        <div class="contact-desc">
+          <p>Always open to conversations about low-level software, internship roles, interesting projects, or systems architecture.</p>
+        </div>
+
+        <div class="link-grid">
+          <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="card-k">CODE REPOSITORY</span>
+            <span class="card-v">github.com/Kryzern</span>
+            <span class="card-hint">Open source work & dotfiles</span>
+          </a>
+
+          <a href="mailto:ethan@example.com" class="contact-card">
+            <span class="card-k">DIRECT INBOX</span>
+            <span class="card-v">ethan@example.com</span>
+            <span class="card-hint">Primary contact address</span>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="card-k">PROFESSIONAL</span>
+            <span class="card-v">linkedin.com/in/ethandsouza</span>
+            <span class="card-hint">Resume & academic background</span>
+          </a>
+
+          <div class="contact-card" id="ssh-card">
+            <span class="card-k">PGP / IDENTITY</span>
+            <span class="card-v">KRYZERN // KEY-ID</span>
+            <span class="card-hint">Verify cryptographic commits</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Terminal Drawer -->
+  <aside id="terminal-drawer" class="terminal-drawer" aria-hidden="true">
+    <div class="term-header">
+      <div class="term-title-group">
+        <span class="term-indicator"></span>
+        <span class="term-title">KRYZERN // LOCAL TERMINAL [EMULATED]</span>
+      </div>
+      <div class="term-actions">
+        <span class="term-help-tip">Type `help` for commands</span>
+        <button id="term-close-btn" class="term-close" aria-label="Close terminal">&times;</button>
+      </div>
+    </div>
+    <div id="term-output" class="term-output">
+      <div class="term-line info-line">Kryzern Shell v1.2 (x86_64-portfolio)</div>
+      <div class="term-line info-line">Type "help" to view available commands. Press Esc to close.</div>
+    </div>
+    <form id="term-form" class="term-input-row" autocomplete="off">
+      <span class="term-prompt">kryzern@portfolio:~$</span>
+      <input type="text" id="term-input" class="term-input" spellcheck="false" autocomplete="off" autofocus>
+    </form>
+  </aside>
+
+  <!-- Floating Console Shortcut Pill -->
+  <aside class="hotkey-pill" aria-label="Keyboard shortcuts">
+    <span class="hotkey-item"><kbd>T</kbd> Console</span>
+    <span class="hotkey-sep">/</span>
+    <span class="hotkey-item"><kbd>1-4</kbd> Sections</span>
+    <span class="hotkey-sep">/</span>
+    <span class="hotkey-item"><kbd>Esc</kbd> Close</span>
+  </aside>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="sys-footer">
+    <div class="footer-inner">
+      <span>ETHAN DSOUZA // KRYZERN</span>
+      <span>BUILT WITH ZERO DEPENDENCIES</span>
+      <span>HOSTED ON GITHUB PAGES</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
