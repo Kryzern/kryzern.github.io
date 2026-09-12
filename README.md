@@ -1,24 +1,24 @@
 # Kryzern Academic Portfolio // kryzern.github.io
 
-Minimalist dark mode student portfolio for **Ethan Dsouza**. Built with Satoshi typography, zero runtime dependencies, and native GitHub Pages support.
+Minimalist dark mode academic portfolio for **Ethan Dsouza**. Built with Satoshi typography, zero runtime dependencies, and native GitHub Pages deployment.
 
-## Live Deployment
+## Live Site
 
-- Target repository: `https://github.com/Kryzern/kryzern.github.io`
+- Repository: `https://github.com/Kryzern/kryzern.github.io`
 - Live URL: `https://kryzern.github.io/`
 
 ## Features
 
-- **Typography**: Clean, geometric Satoshi font from Fontshare.
-- **Typing Animation**: Letter-by-letter typewriter animation for **Ethan Dsouza** in bold letters.
-- **Top Subject Dropdown**: Filter coursework and projects across:
+- **Top Bar Subject Navigation**: Direct header tabs for:
   - History
-  - Math (AoPS Precalc)
-  - AP CS
+  - Precalculus
+  - AP CSA
   - Honors Eng
-  - AP Chem
-- **Minimalist Dark Mode**: Pure obsidian background with subtle static grid lines. Zero animated gradients.
-- **Zero Buzzwords & Zero Mdashes**: Authentic, factual academic overview with clean structural formatting.
+  - AP Chemistry
+- **Interactive Inspector Drawer**: Clicking on any coursework item smoothly opens a side inspector with formulas, code samples, tags, and notes (supports <kbd>Esc</kbd> to close).
+- **Subtle Cursor Spotlight**: Interactive pointer illumination across the dark hairline grid.
+- **Typography & Motion**: Bold typewriter animation for **Ethan Dsouza** using Satoshi font.
+- **Minimalist Aesthetic**: Strictly zero animated gradients, zero descriptions cluttering the cards, and zero mdashes.
 
 ## Local Preview
 

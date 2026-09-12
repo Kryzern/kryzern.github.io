@@ -4,28 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ethan Dsouza | Academic Portfolio</title>
-  <meta name="description" content="Academic portfolio of Ethan Dsouza covering History, Math (AoPS Precalc), AP CSA, Honors Eng, and AP Chemistry.">
+  <meta name="description" content="Academic portfolio of Ethan Dsouza covering History, Precalculus, AP CSA, Honors Eng, and AP Chemistry.">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <style>
-    /* Inline fallback to ensure zero unstyled flashes */
+    /* Critical embedded stylesheet to eliminate any unstyled flash */
     :root {
-      --bg-main: #0a0b0e;
-      --bg-card: #111318;
-      --bg-card-hover: #171a22;
+      --bg-main: #090a0d;
+      --bg-card: #101217;
+      --bg-card-hover: #161820;
       --bg-subtle: #191c26;
-      --border-light: #1f232f;
-      --border-hover: #2e3447;
+      --border-light: #1c202a;
+      --border-hover: #2b3142;
+      --border-accent: #3a4359;
       --text-main: #f3f4f6;
-      --text-dim: #9ca3af;
-      --text-muted: #606778;
+      --text-dim: #949db0;
+      --text-muted: #5e6678;
+      --accent: #e2e8f0;
       --font-primary: 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --max-width: 900px;
+      --max-width: 960px;
     }
 
     *, *::before, *::after {
@@ -47,12 +49,22 @@
       font-size: 15px;
       line-height: 1.6;
       min-height: 100vh;
+      position: relative;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    body::before {
-      content: "";
+    /* Subtle cursor spotlight effect (purely responsive to mouse, no animated gradient) */
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.035), transparent 80%);
+      z-index: 1;
+    }
+
+    /* Static hairline grid */
+    .grid-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -63,15 +75,16 @@
       z-index: 0;
     }
 
+    /* Top Navigation Bar with Subjects */
     .top-nav {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background-color: rgba(10, 11, 14, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      z-index: 100;
+      background-color: rgba(9, 10, 13, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-light);
-      height: 56px;
+      height: 58px;
     }
 
     .nav-inner {
@@ -82,93 +95,97 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
-    .brand-title {
-      font-family: var(--font-primary);
+    .nav-brand {
       font-weight: 700;
       font-size: 13px;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    .nav-controls {
+    .nav-subjects {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    .dropdown-label {
-      font-size: 12.5px;
+    .nav-subjects::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subject-tab {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--text-dim);
-    }
-
-    .select-wrapper {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .subject-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-light);
       font-family: var(--font-primary);
       font-size: 13px;
       font-weight: 500;
-      padding: 6px 32px 6px 12px;
+      padding: 5px 12px;
       border-radius: 4px;
       cursor: pointer;
-      outline: none;
-      transition: border-color 0.15s, background-color 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
-    .subject-select:hover, .subject-select:focus {
+    .subject-tab:hover {
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      border-color: var(--border-light);
+    }
+
+    .subject-tab.active {
+      color: #ffffff;
+      background-color: var(--bg-card-hover);
       border-color: var(--border-hover);
-      background-color: var(--bg-subtle);
+      font-weight: 700;
     }
 
-    .select-arrow {
-      position: absolute;
-      right: 10px;
-      pointer-events: none;
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
+    /* Page Container */
     .page-container {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 60px 24px 80px 24px;
+      padding: 56px 24px 80px 24px;
     }
 
+    /* Hero */
     .hero-section {
       padding-bottom: 36px;
       border-bottom: 1px solid var(--border-light);
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
 
-    .student-badge {
-      display: inline-block;
+    .hero-spec {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .spec-tag {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       background-color: var(--bg-card);
       border: 1px solid var(--border-light);
       padding: 3px 10px;
       border-radius: 3px;
-      margin-bottom: 16px;
     }
 
     .typed-heading {
       font-family: var(--font-primary);
       font-weight: 900;
-      font-size: clamp(2.6rem, 7vw, 4.4rem);
+      font-size: clamp(2.8rem, 7.5vw, 4.6rem);
       letter-spacing: -0.04em;
       line-height: 1.05;
       color: #ffffff;
@@ -196,72 +213,45 @@
     .hero-subtext {
       font-size: 1.15rem;
       color: var(--text-dim);
-      max-width: 640px;
+      max-width: 600px;
       line-height: 1.5;
       margin-bottom: 24px;
     }
 
-    .quick-links {
+    .action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .link-btn {
+    .action-btn {
       background-color: var(--bg-card);
       border: 1px solid var(--border-light);
       color: var(--text-main);
       font-family: var(--font-primary);
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 4px;
       text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    .link-btn:hover {
-      border-color: var(--border-hover);
-      background-color: var(--bg-subtle);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .pill-btn {
-      background: transparent;
-      border: 1px solid var(--border-light);
-      color: var(--text-dim);
-      font-family: var(--font-primary);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.15s ease;
     }
 
-    .pill-btn:hover {
+    .action-btn:hover {
       border-color: var(--border-hover);
-      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      color: #ffffff;
     }
 
-    .pill-btn.active {
-      background-color: var(--text-main);
-      border-color: var(--text-main);
-      color: var(--bg-main);
-      font-weight: 700;
-    }
-
-    .subject-grid {
+    /* Subject Cards List */
+    .subjects-list {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 24px;
     }
 
     .subject-card {
@@ -270,6 +260,7 @@
       border-radius: 6px;
       padding: 24px;
       transition: border-color 0.2s, background-color 0.2s;
+      scroll-margin-top: 80px;
     }
 
     .subject-card:hover {
@@ -277,88 +268,206 @@
       background-color: var(--bg-card-hover);
     }
 
-    .subject-card.hidden {
-      display: none;
-    }
-
-    .card-header {
+    .card-top {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 16px;
-    }
-
-    .subject-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
     }
 
     .card-title {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: -0.02em;
     }
 
-    .card-section {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
-    }
-
-    .section-label {
+    .subject-category {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 10.5px;
       letter-spacing: 0.08em;
-      font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 8px;
     }
 
-    .topic-list {
-      list-style: none;
+    .item-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
     }
 
-    .topic-list li {
-      font-size: 13.5px;
-      color: var(--text-main);
-      position: relative;
-      padding-left: 14px;
-    }
-
-    .topic-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--text-muted);
-    }
-
-    .item-entry {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+    .interactive-item {
       background-color: var(--bg-main);
       border: 1px solid var(--border-light);
       border-radius: 4px;
       padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
     }
 
-    .item-name {
-      font-size: 13.5px;
+    .interactive-item:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-subtle);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .item-arrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform 0.15s;
+    }
+
+    .interactive-item:hover .item-arrow {
+      color: var(--text-main);
+      transform: translateX(2px);
+    }
+
+    /* Interactive Side Inspector Drawer (The Novel Wow Factor) */
+    .inspector-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 440px;
+      max-width: 92vw;
+      background-color: #0b0c10;
+      border-left: 1px solid var(--border-hover);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .inspector-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 199;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .drawer-subject {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      font-size: 1.25rem;
       font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-dim);
+      font-size: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--border-hover);
       color: #ffffff;
     }
 
-    .item-desc {
-      font-size: 12.5px;
+    .drawer-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 14px;
       color: var(--text-dim);
     }
 
+    .spec-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 14px;
+    }
+
+    .spec-heading {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .code-snippet {
+      background-color: #060709;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-main);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .drawer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .drawer-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 3px 8px;
+      border-radius: 3px;
+      color: var(--text-main);
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -371,7 +480,7 @@
       font-size: 13px;
       padding: 8px 18px;
       border-radius: 4px;
-      z-index: 100;
+      z-index: 300;
       opacity: 0;
       transition: transform 0.2s ease, opacity 0.2s ease;
       pointer-events: none;
@@ -382,12 +491,13 @@
       opacity: 1;
     }
 
+    /* Footer */
     .page-footer {
       border-top: 1px solid var(--border-light);
       padding: 24px 0;
       font-size: 12px;
       color: var(--text-muted);
-      margin-top: 40px;
+      margin-top: 48px;
     }
 
     .footer-inner {
@@ -401,192 +511,225 @@
     }
 
     @media (max-width: 640px) {
-      .nav-inner { padding: 0 16px; }
-      .dropdown-label { display: none; }
-      .topic-list { grid-template-columns: 1fr; }
-      .page-container { padding: 36px 16px 60px 16px; }
+      .nav-inner {
+        padding: 0 16px;
+      }
+      .page-container {
+        padding: 36px 16px 60px 16px;
+      }
+      .item-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Top Navigation with Subject Dropdown -->
+  <!-- Dynamic Spotlight Effect -->
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar with Subjects -->
   <header class="top-nav">
     <div class="nav-inner">
-      <div class="nav-brand">
-        <span class="brand-title">PORTFOLIO</span>
-      </div>
-
-      <div class="nav-controls">
-        <label for="subject-dropdown" class="dropdown-label">Filter Subject:</label>
-        <div class="select-wrapper">
-          <select id="subject-dropdown" class="subject-select" aria-label="Filter subjects">
-            <option value="all">All Subjects</option>
-            <option value="history">History</option>
-            <option value="math">Math (AoPS Precalc)</option>
-            <option value="ap-csa">AP CSA</option>
-            <option value="honors-eng">Honors Eng</option>
-            <option value="ap-chemistry">AP Chemistry</option>
-          </select>
-          <span class="select-arrow">&#9662;</span>
-        </div>
-      </div>
+      <a href="#" class="nav-brand">ETHAN DSOUZA</a>
+      
+      <nav class="nav-subjects" aria-label="Subjects">
+        <a href="#history" class="subject-tab" data-target="history">History</a>
+        <a href="#precalculus" class="subject-tab" data-target="precalculus">Precalculus</a>
+        <a href="#ap-csa" class="subject-tab" data-target="ap-csa">AP CSA</a>
+        <a href="#honors-eng" class="subject-tab" data-target="honors-eng">Honors Eng</a>
+        <a href="#ap-chemistry" class="subject-tab" data-target="ap-chemistry">AP Chemistry</a>
+      </nav>
     </div>
   </header>
 
   <main class="page-container">
-    <!-- Hero Section with Typing Animation -->
+    <!-- Hero Section -->
     <section class="hero-section">
-      <div class="student-badge">ACADEMIC PORTFOLIO</div>
+      <div class="hero-spec">
+        <span class="spec-tag">ACADEMIC PORTFOLIO</span>
+        <span class="spec-tag">2026 / 2027</span>
+      </div>
+
       <h1 class="typed-heading">
         <span id="typed-text" class="bold-name"></span><span class="typing-cursor" aria-hidden="true">|</span>
       </h1>
+
       <p class="hero-subtext">
-        High school student portfolio tracking coursework, labs, problem sets, and academic projects.
+        Coursework, problem sets, laboratory investigations, and writing. Click any topic to inspect details.
       </p>
 
-      <div class="quick-links">
-        <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-btn">
+      <div class="action-row">
+        <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="action-btn">
           <span>GitHub: Kryzern</span>
         </a>
-        <button id="copy-email-btn" class="link-btn" data-email="ethan@example.com">
+        <button id="copy-email-btn" class="action-btn" data-email="ethan@example.com">
           <span>Copy Email</span>
         </button>
       </div>
     </section>
 
-    <!-- Subject Quick Filter Tabs -->
-    <div class="filter-pills" role="tablist" aria-label="Subject filter tabs">
-      <button class="pill-btn active" data-subject="all" role="tab" aria-selected="true">All</button>
-      <button class="pill-btn" data-subject="history" role="tab" aria-selected="false">History</button>
-      <button class="pill-btn" data-subject="math" role="tab" aria-selected="false">Math (AoPS Precalc)</button>
-      <button class="pill-btn" data-subject="ap-csa" role="tab" aria-selected="false">AP CSA</button>
-      <button class="pill-btn" data-subject="honors-eng" role="tab" aria-selected="false">Honors Eng</button>
-      <button class="pill-btn" data-subject="ap-chemistry" role="tab" aria-selected="false">AP Chemistry</button>
-    </div>
+    <!-- Subjects List (No descriptions under each) -->
+    <div class="subjects-list">
 
-    <!-- Subjects Container -->
-    <div id="subject-cards" class="subject-grid">
-      
       <!-- History -->
-      <article class="subject-card" data-category="history">
-        <div class="card-header">
-          <span class="subject-tag">HUMANITIES</span>
+      <article id="history" class="subject-card">
+        <div class="card-top">
           <h2 class="card-title">History</h2>
+          <span class="subject-category">HUMANITIES</span>
         </div>
-        <div class="card-section">
-          <div class="section-label">FOCUS & TOPICS</div>
-          <ul class="topic-list">
-            <li>Primary source document analysis and historical inquiry</li>
-            <li>Constitutional debates and institutional evolution</li>
-            <li>Social, economic, and geopolitical transformations</li>
-          </ul>
-        </div>
-        <div class="card-section">
-          <div class="section-label">PAPERS & WRITE-UPS</div>
-          <div class="item-entry">
-            <span class="item-name">Primary Source Analysis</span>
-            <span class="item-desc">Comparative analysis of early parliamentary debates and executive power.</span>
+        <div class="item-grid">
+          <div class="interactive-item" data-subject="History" data-item="Primary Source Analysis" data-tags="Historiography, Analysis" data-details="Critical comparative analysis of constitutional debates, parliamentary proceedings, and documentary evidence.">
+            <span>Primary Source Analysis</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="History" data-item="Constitutional Debates" data-tags="Governance, Institutions" data-details="Examination of institutional evolution, distribution of authority, and judicial interpretations.">
+            <span>Constitutional Debates</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="History" data-item="Geopolitical Movements" data-tags="Global, Politics" data-details="Analysis of twentieth-century balance of power shifts and international treaties.">
+            <span>Geopolitical Movements</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="History" data-item="Documentary Inquiry" data-tags="Research, Archive" data-details="Structured historical methodology using archived correspondence and records.">
+            <span>Documentary Inquiry</span>
+            <span class="item-arrow">&#8594;</span>
           </div>
         </div>
       </article>
 
-      <!-- Math (AoPS Precalc) -->
-      <article class="subject-card" data-category="math">
-        <div class="card-header">
-          <span class="subject-tag">MATHEMATICS</span>
-          <h2 class="card-title">Math (AoPS Precalc)</h2>
+      <!-- Precalculus -->
+      <article id="precalculus" class="subject-card">
+        <div class="card-top">
+          <h2 class="card-title">Precalculus</h2>
+          <span class="subject-category">MATHEMATICS (AOPS)</span>
         </div>
-        <div class="card-section">
-          <div class="section-label">FOCUS & TOPICS</div>
-          <ul class="topic-list">
-            <li>Complex numbers, roots of unity, and De Moivre theorem</li>
-            <li>Trigonometric identities, polar coordinates, and parameterizations</li>
-            <li>Vectors in two and three dimensions, dot and cross products</li>
-            <li>Matrices, determinants, and linear transformations</li>
-          </ul>
-        </div>
-        <div class="card-section">
-          <div class="section-label">NOTABLE PROBLEM SETS</div>
-          <div class="item-entry">
-            <span class="item-name">Polynomial Roots on Complex Plane</span>
-            <span class="item-desc">Geometric proofs using roots of unity and symmetry.</span>
+        <div class="item-grid">
+          <div class="interactive-item" data-subject="Precalculus" data-item="Complex Numbers & De Moivre" data-tags="AoPS, Proofs" data-code="z = r(cos θ + i sin θ)&#10;z^n = r^n(cos(nθ) + i sin(nθ))" data-details="Roots of unity on the complex plane, geometric symmetry, and trigonometric expansions.">
+            <span>Complex Numbers & De Moivre</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="Precalculus" data-item="Trigonometric Identities" data-tags="Identities, Polar" data-code="sin(α ± β) = sin α cos β ± cos α sin β&#10;cos(α ± β) = cos α cos β ∓ sin α sin β" data-details="Rigorous trigonometric derivations, polar coordinate transformations, and harmonic forms.">
+            <span>Trigonometric Identities</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="Precalculus" data-item="Vectors in 2D & 3D" data-tags="Linear, Geometry" data-code="u · v = |u||v| cos θ&#10;|u × v| = |u||v| sin θ" data-details="Dot and cross products, orthogonal projections, planes, and parametric lines in R3.">
+            <span>Vectors in 2D & 3D</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="Precalculus" data-item="Matrices & Determinants" data-tags="Algebra, Systems" data-code="det(A) = ad - bc&#10;A · A^(-1) = I" data-details="Matrix multiplication properties, row reduction, geometric transformations, and Cramer rule.">
+            <span>Matrices & Determinants</span>
+            <span class="item-arrow">&#8594;</span>
           </div>
         </div>
       </article>
 
       <!-- AP CSA -->
-      <article class="subject-card" data-category="ap-csa">
-        <div class="card-header">
-          <span class="subject-tag">COMPUTER SCIENCE</span>
+      <article id="ap-csa" class="subject-card">
+        <div class="card-top">
           <h2 class="card-title">AP CSA</h2>
+          <span class="subject-category">COMPUTER SCIENCE</span>
         </div>
-        <div class="card-section">
-          <div class="section-label">FOCUS & TOPICS</div>
-          <ul class="topic-list">
-            <li>Object-oriented design, class hierarchies, and interfaces</li>
-            <li>Arrays, ArrayLists, and 2D array traversal</li>
-            <li>Recursion and binary search implementations</li>
-            <li>Sorting algorithms: Selection sort, insertion sort, merge sort</li>
-          </ul>
-        </div>
-        <div class="card-section">
-          <div class="section-label">COURSE LABS</div>
-          <div class="item-entry">
-            <span class="item-name">GridWorld & Picture Labs</span>
-            <span class="item-desc">Custom actors, bounded grids, and 2D pixel manipulation.</span>
+        <div class="item-grid">
+          <div class="interactive-item" data-subject="AP CSA" data-item="Object-Oriented Design" data-tags="Java, Architecture" data-code="public class Actor extends Entity implements Movable {&#10;  private Location loc;&#10;  public void act() { ... }&#10;}" data-details="Encapsulation, inheritance hierarchies, method overriding, and polymorphism in Java.">
+            <span>Object-Oriented Design</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="AP CSA" data-item="2D Arrays & GridWorld" data-tags="Data Structures, Grid" data-code="for (int r = 0; r < grid.length; r++) {&#10;  for (int c = 0; c < grid[r].length; c++) { ... }&#10;}" data-details="Matrix grid navigation, bounded coordinates, neighbor detection, and neighbor evaluation.">
+            <span>2D Arrays & GridWorld</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="AP CSA" data-item="Recursion & Binary Search" data-tags="Algorithms, Complexity" data-code="int binarySearch(int[] arr, int target, int low, int high) {&#10;  if (low > high) return -1;&#10;  int mid = (low + high) / 2;&#10;  ...&#10;}" data-details="Logarithmic search logic, recursion trees, base cases, and call stack analysis.">
+            <span>Recursion & Binary Search</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="AP CSA" data-item="Sorting Algorithms" data-tags="Selection, Insertion, Merge" data-code="O(n log n) Merge Sort&#10;O(n^2) Selection / Insertion Sort" data-details="Algorithm tracing, stability, comparisons counts, and Big-O execution time analysis.">
+            <span>Sorting Algorithms</span>
+            <span class="item-arrow">&#8594;</span>
           </div>
         </div>
       </article>
 
       <!-- Honors Eng -->
-      <article class="subject-card" data-category="honors-eng">
-        <div class="card-header">
-          <span class="subject-tag">LANGUAGE & LITERATURE</span>
+      <article id="honors-eng" class="subject-card">
+        <div class="card-top">
           <h2 class="card-title">Honors Eng</h2>
+          <span class="subject-category">LANGUAGE & LITERATURE</span>
         </div>
-        <div class="card-section">
-          <div class="section-label">FOCUS & TOPICS</div>
-          <ul class="topic-list">
-            <li>Textual analysis and close reading strategies</li>
-            <li>Rhetorical strategies and persuasive argumentation</li>
-            <li>Literary elements: Motif, perspective, and symbolism</li>
-          </ul>
-        </div>
-        <div class="card-section">
-          <div class="section-label">ESSAYS & WRITING</div>
-          <div class="item-entry">
-            <span class="item-name">Rhetorical Criticism Essay</span>
-            <span class="item-desc">Deconstruction of persuasive techniques and audience framing.</span>
+        <div class="item-grid">
+          <div class="interactive-item" data-subject="Honors Eng" data-item="Rhetorical Analysis" data-tags="Ethos, Pathos, Logos" data-details="Deconstruction of rhetorical appeals, audience awareness, structural cadence, and author intent.">
+            <span>Rhetorical Analysis</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="Honors Eng" data-item="Literary Close Reading" data-tags="Motif, Symbolism" data-details="Micro-level textual analysis tracking syntactic variations, diction choices, and motifs.">
+            <span>Literary Close Reading</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="Honors Eng" data-item="Argumentation & Thesis" data-tags="Composition, Essays" data-details="Formulation of defensible thesis statements with evidence qualification.">
+            <span>Argumentation & Thesis</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="Honors Eng" data-item="Analytical Synthesis" data-tags="Critical Synthesis" data-details="Cross-examination of multiple literary texts and divergent thematic perspectives.">
+            <span>Analytical Synthesis</span>
+            <span class="item-arrow">&#8594;</span>
           </div>
         </div>
       </article>
 
       <!-- AP Chemistry -->
-      <article class="subject-card" data-category="ap-chemistry">
-        <div class="card-header">
-          <span class="subject-tag">NATURAL SCIENCES</span>
+      <article id="ap-chemistry" class="subject-card">
+        <div class="card-top">
           <h2 class="card-title">AP Chemistry</h2>
+          <span class="subject-category">NATURAL SCIENCES</span>
         </div>
-        <div class="card-section">
-          <div class="section-label">FOCUS & TOPICS</div>
-          <ul class="topic-list">
-            <li>Atomic structure, periodic trends, and molecular geometry (VSEPR)</li>
-            <li>Chemical kinetics, rate laws, and reaction mechanisms</li>
-            <li>Chemical equilibrium, Le Chatelier principle, and solubility products</li>
-            <li>Thermodynamics, enthalpy, entropy, and Gibbs free energy</li>
-          </ul>
-        </div>
-        <div class="card-section">
-          <div class="section-label">LAB INVESTIGATIONS</div>
-          <div class="item-entry">
-            <span class="item-name">Acid-Base Titration Curves</span>
-            <span class="item-desc">Determining unknown concentration and pKa using pH sensor data.</span>
+        <div class="item-grid">
+          <div class="interactive-item" data-subject="AP Chemistry" data-item="Acid-Base Titration" data-tags="Kinetics, Lab" data-code="pH = pKa + log([A-] / [HA])&#10;Ka = [H+][A-] / [HA]" data-details="Equivalence point determination, buffering capacity, and Henderson-Hasselbalch modeling.">
+            <span>Acid-Base Titration</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="AP Chemistry" data-item="Reaction Kinetics & Rates" data-tags="Rate Laws, Catalysis" data-code="Rate = k [A]^m [B]^n&#10;ln[A]_t = -kt + ln[A]_0" data-details="Differential and integrated rate laws, half-life relationships, and Arrhenius activation energy.">
+            <span>Reaction Kinetics & Rates</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="AP Chemistry" data-item="Chemical Equilibrium" data-tags="Le Chatelier, Keq" data-code="Keq = [C]^c [D]^d / ([A]^a [B]^b)&#10;Q < K => shift forward" data-details="Reaction quotient shifts, solubility product constants (Ksp), and common-ion effects.">
+            <span>Chemical Equilibrium</span>
+            <span class="item-arrow">&#8594;</span>
+          </div>
+          <div class="interactive-item" data-subject="AP Chemistry" data-item="Thermodynamics & Electrochemistry" data-tags="Enthalpy, Gibbs" data-code="ΔG° = ΔH° - TΔS°&#10;ΔG° = -nFE°cell" data-details="Spontaneity, standard cell potentials, Nernst equation, and coupled reactions.">
+            <span>Thermodynamics & Electrochemistry</span>
+            <span class="item-arrow">&#8594;</span>
           </div>
         </div>
       </article>
 
     </div>
   </main>
+
+  <!-- Interactive Inspector Drawer (Side preview) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="inspector-drawer" class="inspector-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-subject" class="drawer-subject">SUBJECT</div>
+        <h3 id="drawer-title" class="drawer-title">Item Name</h3>
+      </div>
+      <button id="drawer-close" class="drawer-close" aria-label="Close details">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="spec-block">
+        <div class="spec-heading">CORE OVERVIEW</div>
+        <div id="drawer-details">Details go here.</div>
+      </div>
+      <div id="drawer-code-block" class="spec-block" style="display: none;">
+        <div class="spec-heading">FORMULA / CODE REFERENCE</div>
+        <pre id="drawer-code" class="code-snippet"></pre>
+      </div>
+      <div class="spec-block">
+        <div class="spec-heading">KEY TAGS</div>
+        <div id="drawer-tags" class="drawer-tags"></div>
+      </div>
+    </div>
+  </aside>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -599,6 +742,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
