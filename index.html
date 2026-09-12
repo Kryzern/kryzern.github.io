@@ -3,342 +3,218 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ethan Dsouza | Systems & Software</title>
-  <meta name="description" content="Portfolio of Ethan Dsouza. Computer science student focusing on systems programming, compilers, and low-level software.">
+  <title>Ethan Dsouza | Student Portfolio</title>
+  <meta name="description" content="Academic portfolio of Ethan Dsouza. Coursework, notes, and projects across Math, AP CS, AP Chem, History, and Honors English.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Background subtle static grid -->
-  <div class="grid-overlay" aria-hidden="true"></div>
-
-  <!-- Top System Bar -->
-  <header class="sys-bar">
-    <div class="sys-bar-inner">
-      <div class="sys-left">
-        <span class="status-dot"></span>
-        <span class="sys-id">SYSTEM // KRYZERN.NET</span>
-        <span class="sys-divider">/</span>
-        <span class="sys-status">STATUS: BUILDING & LEARNING</span>
+  <!-- Top Navigation with Subject Dropdown -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-title">PORTFOLIO</span>
       </div>
-      <div class="sys-right">
-        <span id="utc-clock" class="mono-label">00:00:00 UTC</span>
-        <button id="cli-trigger" class="btn-ghost" title="Open terminal console (Key: T)">
-          <span class="cli-icon">>_</span> CLI
-        </button>
+
+      <div class="nav-controls">
+        <label for="subject-dropdown" class="dropdown-label">Filter Subject:</label>
+        <div class="select-wrapper">
+          <select id="subject-dropdown" class="subject-select" aria-label="Filter subjects">
+            <option value="all">All Subjects</option>
+            <option value="history">History</option>
+            <option value="math">Math (AoPS Precalc)</option>
+            <option value="ap-cs">AP CS</option>
+            <option value="honors-eng">Honors Eng</option>
+            <option value="ap-chem">AP Chem</option>
+          </select>
+          <span class="select-arrow">&#9662;</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <!-- Hero / Spec Header -->
+  <main class="page-container">
+    <!-- Hero Section with Typing Animation -->
     <section class="hero-section">
-      <div class="telemetry-bar">
-        <span class="mono-tag">LOC: LONDON / REMOTE</span>
-        <span class="mono-tag">NODE: PORTFOLIO-V1</span>
-        <span class="mono-tag">AVAILABILITY: SUMMER INTERNSHIPS</span>
-      </div>
+      <div class="student-badge">STUDENT PORTFOLIO</div>
+      <h1 class="typed-heading">
+        <span id="typed-text" class="bold-name"></span><span class="typing-cursor" aria-hidden="true">|</span>
+      </h1>
+      <p class="hero-subtext">
+        High school academic portfolio documenting coursework, labs, problem sets, and independent projects.
+      </p>
 
-      <div class="hero-identity">
-        <h1 class="hero-name">Ethan Dsouza</h1>
-        <p class="hero-tagline">Computer science student working on systems, software architecture, and practical engineering tools.</p>
-      </div>
-
-      <div class="hero-meta-grid">
-        <div class="meta-card">
-          <span class="meta-k">PRIMARY ENV</span>
-          <span class="meta-v">Linux / C++ / Go / TypeScript</span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-k">INTERESTS</span>
-          <span class="meta-v">Compilers, Operating Systems, Networking</span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-k">REPOSITORY</span>
-          <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="meta-v-link">github.com/Kryzern</a>
-        </div>
-        <div class="meta-card">
-          <span class="meta-k">CONTACT</span>
-          <button id="quick-copy-email" class="meta-v-copy" data-email="ethan@example.com">
-            <span>Copy Email</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          </button>
-        </div>
+      <div class="quick-links">
+        <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-btn">
+          <span>GitHub: Kryzern</span>
+        </a>
+        <button id="copy-email-btn" class="link-btn" data-email="ethan@example.com">
+          <span>Copy Email</span>
+        </button>
       </div>
     </section>
 
-    <!-- Quick Navigation Ribbon -->
-    <nav class="section-nav" aria-label="Quick jump">
-      <a href="#projects" class="nav-item"><span class="nav-num">01</span> Projects</a>
-      <a href="#systems" class="nav-item"><span class="nav-num">02</span> Tooling & Stack</a>
-      <a href="#background" class="nav-item"><span class="nav-num">03</span> Education & Focus</a>
-      <a href="#transmissions" class="nav-item"><span class="nav-num">04</span> Transmission</a>
-    </nav>
+    <!-- Subject Quick Filter Tabs -->
+    <div class="filter-pills" role="tablist" aria-label="Subject filter tabs">
+      <button class="pill-btn active" data-subject="all" role="tab" aria-selected="true">All</button>
+      <button class="pill-btn" data-subject="history" role="tab" aria-selected="false">History</button>
+      <button class="pill-btn" data-subject="math" role="tab" aria-selected="false">Math (AoPS Precalc)</button>
+      <button class="pill-btn" data-subject="ap-cs" role="tab" aria-selected="false">AP CS</button>
+      <button class="pill-btn" data-subject="honors-eng" role="tab" aria-selected="false">Honors Eng</button>
+      <button class="pill-btn" data-subject="ap-chem" role="tab" aria-selected="false">AP Chem</button>
+    </div>
 
-    <!-- Section 01: Projects -->
-    <section id="projects" class="content-block">
-      <div class="block-header">
-        <span class="block-index">01</span>
-        <h2 class="block-title">SELECTED WORK</h2>
-        <span class="block-rule"></span>
-      </div>
-
-      <div class="project-ledger">
-        <!-- Project 01 -->
-        <article class="project-entry">
-          <div class="project-sidebar">
-            <span class="project-code">PRJ-01</span>
-            <span class="project-status-tag tag-stable">STABLE</span>
-          </div>
-          <div class="project-main">
-            <div class="project-headline">
-              <h3 class="project-title">SysTrace CLI</h3>
-              <div class="project-links">
-                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
-              </div>
-            </div>
-            <p class="project-desc">
-              Lightweight Linux process monitor and syscall inspection tool written in C. Reads from procfs to report RSS memory trends, active file descriptors, and CPU cycles with zero external dependencies.
-            </p>
-            <div class="tech-strip">
-              <span class="tech-pill">C</span>
-              <span class="tech-pill">Linux API</span>
-              <span class="tech-pill">POSIX</span>
-              <span class="tech-pill">Procfs</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 02 -->
-        <article class="project-entry">
-          <div class="project-sidebar">
-            <span class="project-code">PRJ-02</span>
-            <span class="project-status-tag tag-active">IN DEV</span>
-          </div>
-          <div class="project-main">
-            <div class="project-headline">
-              <h3 class="project-title">KV-Engine</h3>
-              <div class="project-links">
-                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
-              </div>
-            </div>
-            <p class="project-desc">
-              Append-only log structured key-value store with memory mapped index table. Implements crash recovery replay, CRC32 checksum verification for corrupt records, and periodic background compaction.
-            </p>
-            <div class="tech-strip">
-              <span class="tech-pill">Go</span>
-              <span class="tech-pill">Storage Engines</span>
-              <span class="tech-pill">File I/O</span>
-              <span class="tech-pill">Concurrency</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 03 -->
-        <article class="project-entry">
-          <div class="project-sidebar">
-            <span class="project-code">PRJ-03</span>
-            <span class="project-status-tag tag-stable">STABLE</span>
-          </div>
-          <div class="project-main">
-            <div class="project-headline">
-              <h3 class="project-title">Micro-AST Parser</h3>
-              <div class="project-links">
-                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
-              </div>
-            </div>
-            <p class="project-desc">
-              Recursive descent parser and bytecode compiler for a minimal arithmetic scripting dialect. Outputs human-readable instruction listings with register allocation notes.
-            </p>
-            <div class="tech-strip">
-              <span class="tech-pill">Rust</span>
-              <span class="tech-pill">Lexing & Parsing</span>
-              <span class="tech-pill">Bytecode</span>
-              <span class="tech-pill">Testing</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 04 -->
-        <article class="project-entry">
-          <div class="project-sidebar">
-            <span class="project-code">PRJ-04</span>
-            <span class="project-status-tag tag-stable">STABLE</span>
-          </div>
-          <div class="project-main">
-            <div class="project-headline">
-              <h3 class="project-title">EtherNet Packet Inspector</h3>
-              <div class="project-links">
-                <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="link-label">SRC [GITHUB]</a>
-              </div>
-            </div>
-            <p class="project-desc">
-              Raw socket listener decoding Ethernet, IPv4, TCP, and UDP headers in real-time. Formats payload hex dumps and flags malformed packet structures.
-            </p>
-            <div class="tech-strip">
-              <span class="tech-pill">C++</span>
-              <span class="tech-pill">Raw Sockets</span>
-              <span class="tech-pill">Network Protocols</span>
-              <span class="tech-pill">CMake</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 02: Tooling & Systems -->
-    <section id="systems" class="content-block">
-      <div class="block-header">
-        <span class="block-index">02</span>
-        <h2 class="block-title">TOOLING & TECH STACK</h2>
-        <span class="block-rule"></span>
-      </div>
-
-      <div class="stack-matrix">
-        <div class="matrix-cell">
-          <div class="cell-head">LANGUAGES</div>
-          <ul class="clean-list">
-            <li><span class="list-key">C / C++</span> <span class="list-detail">Modern C++20, pointer semantics, manual memory</span></li>
-            <li><span class="list-key">Go</span> <span class="list-detail">Network services, concurrent pipelines, standard library</span></li>
-            <li><span class="list-key">Rust</span> <span class="list-detail">Systems exploration, memory safety, CLI tools</span></li>
-            <li><span class="list-key">Python</span> <span class="list-detail">Automation scripts, data verification, prototyping</span></li>
-            <li><span class="list-key">TypeScript</span> <span class="list-detail">Web frontends, node utilities, type systems</span></li>
+    <!-- Subjects Container -->
+    <div id="subject-cards" class="subject-grid">
+      
+      <!-- History -->
+      <article class="subject-card" data-category="history">
+        <div class="card-header">
+          <span class="subject-tag">HUMANITIES</span>
+          <h2 class="card-title">History</h2>
+        </div>
+        <p class="card-summary">
+          Historical inquiry and primary source evaluation focusing on constitutional developments, political movements, and historical context.
+        </p>
+        <div class="card-section">
+          <div class="section-label">FOCUS & TOPICS</div>
+          <ul class="topic-list">
+            <li>Primary source document analysis and historiography</li>
+            <li>Constitutional debates and institutional evolution</li>
+            <li>Social, economic, and geopolitical transformations</li>
           </ul>
         </div>
+        <div class="card-section">
+          <div class="section-label">PAPERS & WRITE-UPS</div>
+          <div class="item-entry">
+            <span class="item-name">Primary Source Analysis</span>
+            <span class="item-desc">Comparative analysis of early parliamentary debates and executive power.</span>
+          </div>
+        </div>
+      </article>
 
-        <div class="matrix-cell">
-          <div class="cell-head">PLATFORMS & SYSTEMS</div>
-          <ul class="clean-list">
-            <li><span class="list-key">Linux</span> <span class="list-detail">Arch / Debian, POSIX APIs, bash scripting, systemd</span></li>
-            <li><span class="list-key">Build Tools</span> <span class="list-detail">Make, CMake, Cargo, GCC / Clang toolchains</span></li>
-            <li><span class="list-key">Diagnostics</span> <span class="list-detail">GDB, Valgrind, perf, strace, Wireshark</span></li>
-            <li><span class="list-key">VCS</span> <span class="list-detail">Git, branch rebasing, hooks, GitHub actions</span></li>
-            <li><span class="list-key">Containers</span> <span class="list-detail">Docker, lightweight test environments, multi-stage builds</span></li>
+      <!-- Math (AoPS Precalc) -->
+      <article class="subject-card" data-category="math">
+        <div class="card-header">
+          <span class="subject-tag">MATHEMATICS</span>
+          <h2 class="card-title">Math (AoPS Precalc)</h2>
+        </div>
+        <p class="card-summary">
+          Rigorous problem solving through the Art of Problem Solving curriculum. Emphasizes proofs, geometric interpretations, and algebraic depth.
+        </p>
+        <div class="card-section">
+          <div class="section-label">FOCUS & TOPICS</div>
+          <ul class="topic-list">
+            <li>Complex numbers, roots of unity, and De Moivre theorem</li>
+            <li>Trigonometric identities, polar coordinates, and parameterizations</li>
+            <li>Vectors in two and three dimensions, dot and cross products</li>
+            <li>Matrices, determinants, and linear transformations</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- Section 03: Education & Focus -->
-    <section id="background" class="content-block">
-      <div class="block-header">
-        <span class="block-index">03</span>
-        <h2 class="block-title">EDUCATION & FOCUS</h2>
-        <span class="block-rule"></span>
-      </div>
-
-      <div class="academic-ledger">
-        <div class="academic-row">
-          <div class="academic-time">2023 - 2027 (EXPECTED)</div>
-          <div class="academic-info">
-            <h3 class="academic-degree">BSc in Computer Science</h3>
-            <p class="academic-sub">Undergraduate Student</p>
-            <div class="coursework-box">
-              <span class="box-title">RELEVANT MODULES & LABS:</span>
-              <p class="box-items">Data Structures & Algorithms, Computer Architecture, Systems Software, Operating Systems, Computer Networks, Database Foundations, Object-Oriented Design.</p>
-            </div>
+        <div class="card-section">
+          <div class="section-label">NOTABLE PROBLEM SETS</div>
+          <div class="item-entry">
+            <span class="item-name">Polynomial Roots on Complex Plane</span>
+            <span class="item-desc">Geometric proofs using roots of unity and symmetry.</span>
           </div>
         </div>
+      </article>
 
-        <div class="academic-row">
-          <div class="academic-time">CONTINUOUS LABS</div>
-          <div class="academic-info">
-            <h3 class="academic-degree">Independent Technical Study</h3>
-            <p class="academic-sub">Reading papers and working through implementation projects.</p>
-            <ul class="bullet-list">
-              <li>Writing small kernels and toy OS components in x86-64 assembly and C.</li>
-              <li>Implementing distributed consensus primitives (Raft algorithm study).</li>
-              <li>Benchmarking cache-friendly data structures versus pointer-heavy trees.</li>
-            </ul>
+      <!-- AP CS -->
+      <article class="subject-card" data-category="ap-cs">
+        <div class="card-header">
+          <span class="subject-tag">COMPUTER SCIENCE</span>
+          <h2 class="card-title">AP CS</h2>
+        </div>
+        <p class="card-summary">
+          Object-oriented design, algorithmic thinking, and program implementation using Java.
+        </p>
+        <div class="card-section">
+          <div class="section-label">FOCUS & TOPICS</div>
+          <ul class="topic-list">
+            <li>Object-oriented structure, class inheritance, and interfaces</li>
+            <li>Array processing, ArrayLists, and 2D grid manipulations</li>
+            <li>Recursion and binary search implementations</li>
+            <li>Sorting algorithms: Selection sort, insertion sort, merge sort</li>
+          </ul>
+        </div>
+        <div class="card-section">
+          <div class="section-label">COURSE LABS</div>
+          <div class="item-entry">
+            <span class="item-name">GridWorld Simulation Lab</span>
+            <span class="item-desc">Custom actors, bounded grids, and polymorph behavior patterns.</span>
           </div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- Section 04: Transmissions / Contact -->
-    <section id="transmissions" class="content-block">
-      <div class="block-header">
-        <span class="block-index">04</span>
-        <h2 class="block-title">TRANSMISSIONS</h2>
-        <span class="block-rule"></span>
-      </div>
-
-      <div class="contact-panel">
-        <div class="contact-desc">
-          <p>Always open to conversations about low-level software, internship roles, interesting projects, or systems architecture.</p>
+      <!-- Honors Eng -->
+      <article class="subject-card" data-category="honors-eng">
+        <div class="card-header">
+          <span class="subject-tag">LANGUAGE & LITERATURE</span>
+          <h2 class="card-title">Honors Eng</h2>
         </div>
-
-        <div class="link-grid">
-          <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="contact-card">
-            <span class="card-k">CODE REPOSITORY</span>
-            <span class="card-v">github.com/Kryzern</span>
-            <span class="card-hint">Open source work & dotfiles</span>
-          </a>
-
-          <a href="mailto:ethan@example.com" class="contact-card">
-            <span class="card-k">DIRECT INBOX</span>
-            <span class="card-v">ethan@example.com</span>
-            <span class="card-hint">Primary contact address</span>
-          </a>
-
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-card">
-            <span class="card-k">PROFESSIONAL</span>
-            <span class="card-v">linkedin.com/in/ethandsouza</span>
-            <span class="card-hint">Resume & academic background</span>
-          </a>
-
-          <div class="contact-card" id="ssh-card">
-            <span class="card-k">PGP / IDENTITY</span>
-            <span class="card-v">KRYZERN // KEY-ID</span>
-            <span class="card-hint">Verify cryptographic commits</span>
+        <p class="card-summary">
+          Close reading, rhetorical devices, analytical essays, and structured thesis construction.
+        </p>
+        <div class="card-section">
+          <div class="section-label">FOCUS & TOPICS</div>
+          <ul class="topic-list">
+            <li>Textual analysis and close reading strategies</li>
+            <li>Rhetorical strategies and persuasive argumentation</li>
+            <li>Literary elements: Motif, perspective, and symbolism</li>
+          </ul>
+        </div>
+        <div class="card-section">
+          <div class="section-label">ESSAYS & WRITING</div>
+          <div class="item-entry">
+            <span class="item-name">Rhetorical Criticism Essay</span>
+            <span class="item-desc">Deconstruction of persuasive techniques and audience framing.</span>
           </div>
         </div>
-      </div>
-    </section>
+      </article>
+
+      <!-- AP Chem -->
+      <article class="subject-card" data-category="ap-chem">
+        <div class="card-header">
+          <span class="subject-tag">NATURAL SCIENCES</span>
+          <h2 class="card-title">AP Chem</h2>
+        </div>
+        <p class="card-summary">
+          College-level general chemistry examining molecular structures, reaction kinetics, equilibrium, and thermodynamics.
+        </p>
+        <div class="card-section">
+          <div class="section-label">FOCUS & TOPICS</div>
+          <ul class="topic-list">
+            <li>Atomic structure, periodic trends, and molecular geometry (VSEPR)</li>
+            <li>Chemical kinetics, rate laws, and reaction mechanisms</li>
+            <li>Chemical equilibrium, Le Chatelier principle, and solubility products</li>
+            <li>Thermodynamics, enthalpy, entropy, and Gibbs free energy</li>
+          </ul>
+        </div>
+        <div class="card-section">
+          <div class="section-label">LAB INVESTIGATIONS</div>
+          <div class="item-entry">
+            <span class="item-name">Acid-Base Titration Curves</span>
+            <span class="item-desc">Determining unknown concentration and pKa using pH sensor data.</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
   </main>
 
-  <!-- Interactive Terminal Drawer -->
-  <aside id="terminal-drawer" class="terminal-drawer" aria-hidden="true">
-    <div class="term-header">
-      <div class="term-title-group">
-        <span class="term-indicator"></span>
-        <span class="term-title">KRYZERN // LOCAL TERMINAL [EMULATED]</span>
-      </div>
-      <div class="term-actions">
-        <span class="term-help-tip">Type `help` for commands</span>
-        <button id="term-close-btn" class="term-close" aria-label="Close terminal">&times;</button>
-      </div>
-    </div>
-    <div id="term-output" class="term-output">
-      <div class="term-line info-line">Kryzern Shell v1.2 (x86_64-portfolio)</div>
-      <div class="term-line info-line">Type "help" to view available commands. Press Esc to close.</div>
-    </div>
-    <form id="term-form" class="term-input-row" autocomplete="off">
-      <span class="term-prompt">kryzern@portfolio:~$</span>
-      <input type="text" id="term-input" class="term-input" spellcheck="false" autocomplete="off" autofocus>
-    </form>
-  </aside>
-
-  <!-- Floating Console Shortcut Pill -->
-  <aside class="hotkey-pill" aria-label="Keyboard shortcuts">
-    <span class="hotkey-item"><kbd>T</kbd> Console</span>
-    <span class="hotkey-sep">/</span>
-    <span class="hotkey-item"><kbd>1-4</kbd> Sections</span>
-    <span class="hotkey-sep">/</span>
-    <span class="hotkey-item"><kbd>Esc</kbd> Close</span>
-  </aside>
-
-  <!-- Notification Toast -->
+  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Footer -->
-  <footer class="sys-footer">
+  <footer class="page-footer">
     <div class="footer-inner">
-      <span>ETHAN DSOUZA // KRYZERN</span>
-      <span>BUILT WITH ZERO DEPENDENCIES</span>
-      <span>HOSTED ON GITHUB PAGES</span>
+      <span>Ethan Dsouza</span>
+      <span>Academic Portfolio</span>
+      <span>Hosted on GitHub Pages</span>
     </div>
   </footer>
 
