@@ -262,50 +262,21 @@ body {
   color: #ffffff;
 }
 
-/* Overview Subject Tiles */
-.overview-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.overview-tile {
-  background-color: var(--bg-card);
+.back-btn {
+  background: transparent;
   border: 1px solid var(--border-light);
-  border-radius: 6px;
-  padding: 16px;
+  color: var(--text-dim);
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.15s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
-.overview-tile:hover {
+.back-btn:hover {
   border-color: var(--border-hover);
-  background-color: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-
-.tile-cat {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.tile-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.tile-link {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-dim);
-  margin-top: 4px;
 }
 
 /* Individual Subject Views */

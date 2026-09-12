@@ -31,7 +31,7 @@ function initPortfolio() {
   }
 
   // 3. Tab View Controller (Single clean view controlled from top bar)
-  const tabs = document.querySelectorAll(".subject-tab, .nav-brand");
+  const tabs = document.querySelectorAll(".subject-tab, .nav-brand, .back-btn");
   const viewPanes = document.querySelectorAll(".tab-view");
   const overviewTiles = document.querySelectorAll(".overview-tile");
 
