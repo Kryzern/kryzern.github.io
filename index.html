@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <style>
     /* Critical embedded stylesheet to eliminate any unstyled flash */
     :root {
@@ -54,7 +54,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Subtle cursor spotlight effect (purely responsive to mouse, no animated gradient) */
+    /* Subtle cursor spotlight effect (purely positional, zero animated gradient keyframes) */
     .spotlight {
       position: fixed;
       inset: 0;
@@ -105,6 +105,7 @@
       color: var(--text-main);
       text-decoration: none;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .nav-subjects {
@@ -157,11 +158,26 @@
       padding: 56px 24px 80px 24px;
     }
 
-    /* Hero */
+    /* Tab View Panes */
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+      animation: viewFade 0.2s ease-out;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section in Overview */
     .hero-section {
       padding-bottom: 36px;
       border-bottom: 1px solid var(--border-light);
-      margin-bottom: 40px;
+      margin-bottom: 32px;
     }
 
     .hero-spec {
@@ -247,38 +263,71 @@
       color: #ffffff;
     }
 
-    /* Subject Cards List */
-    .subjects-list {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+    /* Overview Subject Tiles */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
     }
 
-    .subject-card {
+    .overview-tile {
       background-color: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: 6px;
-      padding: 24px;
-      transition: border-color 0.2s, background-color 0.2s;
-      scroll-margin-top: 80px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .subject-card:hover {
+    .overview-tile:hover {
       border-color: var(--border-hover);
       background-color: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .tile-cat {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .tile-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .tile-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Individual Subject Views */
+    .subject-view-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 28px;
     }
 
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--border-light);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
     }
 
     .card-title {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: -0.02em;
@@ -293,15 +342,15 @@
 
     .item-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
     .interactive-item {
       background-color: var(--bg-main);
       border: 1px solid var(--border-light);
       border-radius: 4px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       color: var(--text-main);
       font-size: 13.5px;
       font-weight: 500;
@@ -332,7 +381,7 @@
       transform: translateX(2px);
     }
 
-    /* Interactive Side Inspector Drawer (The Novel Wow Factor) */
+    /* Interactive Side Inspector Drawer */
     .inspector-drawer {
       position: fixed;
       top: 0;
@@ -511,15 +560,9 @@
     }
 
     @media (max-width: 640px) {
-      .nav-inner {
-        padding: 0 16px;
-      }
-      .page-container {
-        padding: 36px 16px 60px 16px;
-      }
-      .item-grid {
-        grid-template-columns: 1fr;
-      }
+      .nav-inner { padding: 0 16px; }
+      .page-container { padding: 36px 16px 60px 16px; }
+      .item-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -528,52 +571,82 @@
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
   <div class="grid-bg" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar with Subjects -->
+  <!-- Top Navigation Bar with Subjects Only -->
   <header class="top-nav">
     <div class="nav-inner">
-      <a href="#" class="nav-brand">ETHAN DSOUZA</a>
+      <button class="nav-brand" data-tab="overview">ETHAN DSOUZA</button>
       
       <nav class="nav-subjects" aria-label="Subjects">
-        <a href="#history" class="subject-tab" data-target="history">History</a>
-        <a href="#precalculus" class="subject-tab" data-target="precalculus">Precalculus</a>
-        <a href="#ap-csa" class="subject-tab" data-target="ap-csa">AP CSA</a>
-        <a href="#honors-english" class="subject-tab" data-target="honors-english">Honors English</a>
-        <a href="#ap-chemistry" class="subject-tab" data-target="ap-chemistry">AP Chemistry</a>
+        <button class="subject-tab active" data-tab="overview">Overview</button>
+        <button class="subject-tab" data-tab="history">History</button>
+        <button class="subject-tab" data-tab="precalculus">Precalculus</button>
+        <button class="subject-tab" data-tab="ap-csa">AP CSA</button>
+        <button class="subject-tab" data-tab="honors-english">Honors English</button>
+        <button class="subject-tab" data-tab="ap-chemistry">AP Chemistry</button>
       </nav>
     </div>
   </header>
 
   <main class="page-container">
-    <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-spec">
-        <span class="spec-tag">ACADEMIC PORTFOLIO</span>
-        <span class="spec-tag">2026 / 2027</span>
+
+    <!-- Overview View Pane (Main Page) -->
+    <section id="view-overview" class="tab-view active">
+      <div class="hero-section">
+        <div class="hero-spec">
+          <span class="spec-tag">ACADEMIC PORTFOLIO</span>
+          <span class="spec-tag">2026 / 2027</span>
+        </div>
+
+        <h1 class="typed-heading">
+          <span id="typed-text" class="bold-name"></span><span class="typing-cursor" aria-hidden="true">|</span>
+        </h1>
+
+        <p class="hero-subtext">
+          Coursework, problem sets, laboratory investigations, and writing across five core disciplines. Select any subject in the top bar to inspect topics.
+        </p>
+
+        <div class="action-row">
+          <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="action-btn">
+            <span>GitHub: Kryzern</span>
+          </a>
+          <button id="copy-email-btn" class="action-btn" data-email="ethan@example.com">
+            <span>Copy Email</span>
+          </button>
+        </div>
       </div>
 
-      <h1 class="typed-heading">
-        <span id="typed-text" class="bold-name"></span><span class="typing-cursor" aria-hidden="true">|</span>
-      </h1>
-
-      <p class="hero-subtext">
-        Coursework, problem sets, laboratory investigations, and writing. Click any topic to inspect details.
-      </p>
-
-      <div class="action-row">
-        <a href="https://github.com/Kryzern" target="_blank" rel="noopener noreferrer" class="action-btn">
-          <span>GitHub: Kryzern</span>
-        </a>
-        <button id="copy-email-btn" class="action-btn" data-email="ethan@example.com">
-          <span>Copy Email</span>
-        </button>
+      <div class="overview-grid">
+        <div class="overview-tile" data-tab="history">
+          <span class="tile-cat">HUMANITIES</span>
+          <span class="tile-title">History</span>
+          <span class="tile-link">View Topics &#8594;</span>
+        </div>
+        <div class="overview-tile" data-tab="precalculus">
+          <span class="tile-cat">MATHEMATICS</span>
+          <span class="tile-title">Precalculus</span>
+          <span class="tile-link">View Topics &#8594;</span>
+        </div>
+        <div class="overview-tile" data-tab="ap-csa">
+          <span class="tile-cat">COMPUTER SCIENCE</span>
+          <span class="tile-title">AP CSA</span>
+          <span class="tile-link">View Topics &#8594;</span>
+        </div>
+        <div class="overview-tile" data-tab="honors-english">
+          <span class="tile-cat">LITERATURE</span>
+          <span class="tile-title">Honors English</span>
+          <span class="tile-link">View Topics &#8594;</span>
+        </div>
+        <div class="overview-tile" data-tab="ap-chemistry">
+          <span class="tile-cat">SCIENCES</span>
+          <span class="tile-title">AP Chemistry</span>
+          <span class="tile-link">View Topics &#8594;</span>
+        </div>
       </div>
     </section>
 
-    <!-- Subjects List (No descriptions under each) -->
-    <div class="subjects-list">
-
-      <!-- History -->
-      <article id="history" class="subject-card">
+    <!-- History View Pane -->
+    <section id="view-history" class="tab-view">
+      <article class="subject-view-card">
         <div class="card-top">
           <h2 class="card-title">History</h2>
           <span class="subject-category">HUMANITIES</span>
@@ -597,9 +670,11 @@
           </div>
         </div>
       </article>
+    </section>
 
-      <!-- Precalculus -->
-      <article id="precalculus" class="subject-card">
+    <!-- Precalculus View Pane -->
+    <section id="view-precalculus" class="tab-view">
+      <article class="subject-view-card">
         <div class="card-top">
           <h2 class="card-title">Precalculus</h2>
           <span class="subject-category">MATHEMATICS (AOPS)</span>
@@ -623,9 +698,11 @@
           </div>
         </div>
       </article>
+    </section>
 
-      <!-- AP CSA -->
-      <article id="ap-csa" class="subject-card">
+    <!-- AP CSA View Pane -->
+    <section id="view-ap-csa" class="tab-view">
+      <article class="subject-view-card">
         <div class="card-top">
           <h2 class="card-title">AP CSA</h2>
           <span class="subject-category">COMPUTER SCIENCE</span>
@@ -649,9 +726,11 @@
           </div>
         </div>
       </article>
+    </section>
 
-      <!-- Honors English -->
-      <article id="honors-english" class="subject-card">
+    <!-- Honors English View Pane -->
+    <section id="view-honors-english" class="tab-view">
+      <article class="subject-view-card">
         <div class="card-top">
           <h2 class="card-title">Honors English</h2>
           <span class="subject-category">LANGUAGE & LITERATURE</span>
@@ -675,9 +754,11 @@
           </div>
         </div>
       </article>
+    </section>
 
-      <!-- AP Chemistry -->
-      <article id="ap-chemistry" class="subject-card">
+    <!-- AP Chemistry View Pane -->
+    <section id="view-ap-chemistry" class="tab-view">
+      <article class="subject-view-card">
         <div class="card-top">
           <h2 class="card-title">AP Chemistry</h2>
           <span class="subject-category">NATURAL SCIENCES</span>
@@ -701,11 +782,11 @@
           </div>
         </div>
       </article>
+    </section>
 
-    </div>
   </main>
 
-  <!-- Interactive Inspector Drawer (Side preview) -->
+  <!-- Interactive Inspector Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="inspector-drawer" class="inspector-drawer" aria-hidden="true">
     <div class="drawer-header">
@@ -742,6 +823,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

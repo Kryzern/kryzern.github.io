@@ -1,6 +1,6 @@
 /**
  * ETHAN DSOUZA // ACADEMIC PORTFOLIO
- * Typewriter animation, mouse spotlight, top bar navigation, and inspector drawer.
+ * Tab view switching, typewriter animation, mouse spotlight, and inspector drawer.
  */
 
 function initPortfolio() {
@@ -30,45 +30,73 @@ function initPortfolio() {
     }, { passive: true });
   }
 
-  // 3. Top Bar Navigation & ScrollSpy
-  const navTabs = document.querySelectorAll(".subject-tab");
-  const subjectSections = document.querySelectorAll(".subject-card");
+  // 3. Tab View Controller (Single clean view controlled from top bar)
+  const tabs = document.querySelectorAll(".subject-tab, .nav-brand");
+  const viewPanes = document.querySelectorAll(".tab-view");
+  const overviewTiles = document.querySelectorAll(".overview-tile");
 
-  navTabs.forEach((tab) => {
-    tab.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = tab.getAttribute("data-target");
-      const targetSection = document.getElementById(targetId);
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: "smooth" });
+  function switchTab(tabKey) {
+    const targetPane = document.getElementById(`view-${tabKey}`);
+    if (!targetPane) return;
+
+    // Toggle active view pane
+    viewPanes.forEach((pane) => {
+      pane.classList.remove("active");
+    });
+    targetPane.classList.add("active");
+
+    // Toggle active tab in nav bar
+    document.querySelectorAll(".subject-tab").forEach((btn) => {
+      if (btn.getAttribute("data-tab") === tabKey) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-tab");
+      if (target) {
+        switchTab(target);
+        if (target === "overview") {
+          history.pushState(null, "", window.location.pathname);
+        } else {
+          window.location.hash = target;
+        }
       }
     });
   });
 
-  // ScrollSpy to highlight current visible subject
-  function updateScrollSpy() {
-    const scrollPos = window.scrollY + 120;
-    subjectSections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute("id");
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navTabs.forEach((tab) => {
-          if (tab.getAttribute("data-target") === id) {
-            tab.classList.add("active");
-          } else {
-            tab.classList.remove("active");
-          }
-        });
+  overviewTiles.forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const target = tile.getAttribute("data-tab");
+      if (target) {
+        switchTab(target);
+        window.location.hash = target;
       }
     });
+  });
+
+  // Handle URL hash on initial load or popstate
+  function handleHash() {
+    const hash = window.location.hash.replace("#", "").toLowerCase();
+    if (hash && document.getElementById(`view-${hash}`)) {
+      switchTab(hash);
+    } else {
+      switchTab("overview");
+    }
   }
 
-  window.addEventListener("scroll", updateScrollSpy, { passive: true });
-  updateScrollSpy();
+  window.addEventListener("hashchange", handleHash);
+  if (window.location.hash) {
+    handleHash();
+  }
 
-  // 4. Interactive Inspector Drawer (Wow factor detail preview)
+  // 4. Interactive Inspector Drawer
   const drawer = document.getElementById("inspector-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
   const drawerClose = document.getElementById("drawer-close");
