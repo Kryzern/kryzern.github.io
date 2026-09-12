@@ -13,7 +13,7 @@ Minimalist dark mode academic portfolio for **Ethan Dsouza**. Built with Satoshi
   - History
   - Precalculus
   - AP CSA
-  - Honors Eng
+  - Honors English
   - AP Chemistry
 - **Interactive Inspector Drawer**: Clicking on any coursework item smoothly opens a side inspector with formulas, code samples, tags, and notes (supports <kbd>Esc</kbd> to close).
 - **Subtle Cursor Spotlight**: Interactive pointer illumination across the dark hairline grid.
